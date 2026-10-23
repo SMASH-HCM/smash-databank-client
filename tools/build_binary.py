@@ -42,10 +42,7 @@ def build(output):
     # Explicit public allowlist: never collect the checkout, .env or local state.
     for filename in ("README.md", "manifest.example.json"):
         shutil.copy2(ROOT / filename, release / filename)
-    dump_guide = release / "docs/POSTGRES_DUMPS.md"
-    dump_guide.parent.mkdir(exist_ok=True)
-    shutil.copy2(ROOT / "docs/POSTGRES_DUMPS.md", dump_guide)
-    for filename in ("README.md", "MENU.md", "MANIFEST.md", "NEXTCLOUD.md", "BINARY_RELEASES.md", "UPDATES.md", "SETUP.md", "GITHUB_RELEASE.md", "TESTING.md", "ARCHITECTURE.md", "RELEASE_0.13.0.md", "RELEASE_0.14.0.md"):
+    for filename in ("README.md", "MENU.md", "MANIFEST.md", "UPDATES.md", "GITHUB_RELEASE.md", "TESTING.md"):
         destination = release / "docs" / filename
         destination.parent.mkdir(exist_ok=True)
         shutil.copy2(ROOT / "docs" / filename, destination)

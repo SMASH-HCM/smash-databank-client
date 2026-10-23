@@ -1,4 +1,4 @@
-"""Download and byte-validation CLI; OMOP analysis lives in digitaltwin_moe."""
+"""SMASH-HCM databank download and file-validation commands."""
 import argparse
 import json
 from pathlib import Path
@@ -14,7 +14,7 @@ from .database_artifacts import validate_dump
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(prog="smash-hcm-databank-client", description="Download and verify published SMASH-HCM datasets, reports, curated data and PostgreSQL dumps.", epilog="OMOP analysis and dataset publication: digitaltwin_moe, python -m smash_omop --help")
+    parser = argparse.ArgumentParser(prog="smash-hcm-databank-client", description="Download and verify published SMASH-HCM datasets, reports, curated data and PostgreSQL dumps.", epilog="Run setup to configure your login, or menu to browse and download data.")
     parser.add_argument("--version", action="version", version=__version__)
     parser.add_argument("--plain", action="store_true", help="Use numbered menus")
     commands = parser.add_subparsers(dest="command")

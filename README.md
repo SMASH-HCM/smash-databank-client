@@ -1,71 +1,55 @@
 # SMASH-HCM Databank Client
 
-Download and verify approved SMASH-HCM research datasets from Nextcloud. The client is for collaborators who need ready-made **train/test CSVs, event streams, reports, and cohort ZIPs**. It does not query databases, prepare features, train models, or require PostgreSQL on the collaborator's computer.
+Download clinical datasets, cohort summaries, and ECG, MRI and Echo files from the [SMASH-HCM Databank](https://smash-hcm.ucd.ie/databank).
 
-**[Download the client](https://github.com/SMASH-HCM/smash-hcm-databank-client/releases)** · **[Request data access](https://forms.gle/nNDDBbX8ah15dNcs8)** · **[User guide](docs/MENU.md)**
+**[Download the app](https://github.com/SMASH-HCM/smash-databank-client/releases/latest)** | **[Request access](https://forms.gle/nNDDBbX8ah15dNcs8)**
 
-## Get started
+## Access
 
-1. Download the ZIP for Windows, Apple Silicon/Intel Mac, or Linux from Releases. Candidates are prereleases; choose the required approved version.
-2. Extract the **whole ZIP** and keep `_internal` beside the executable. Run `smash-hcm-databank-client.exe` on Windows or `./smash-hcm-databank-client` in a Mac/Linux terminal.
-3. Open **Setup â†’ Setup / Change User Login** and enter your Nextcloud username and app password. Prefer the OS credential vault when available.
-4. Startup checks connectivity and login, then asks **Check for data updates now?** Yes retrieves/refreshes the published manifest. An unchanged check prints one SUCCESS line.
-5. Open **Download** and choose the published cohort(s), feature set, data type or report. Review the size and use **Yes / No / Change location**. Yes is the default. Your OS Downloads folder is suggested initially; a confirmed custom location is remembered.
-6. Use **Validate** later to detect missing or modified files by size and SHA-256.
+You need an approved databank account. If you do not have one, complete the access request form above. The app also has a **Data Access Request** menu option.
 
-The five main choices are **Setup, Download, Validate, Data Access Request, Exit**. Arrow keys navigate; Space selects multiple cohorts/types; Enter confirms. Unavailable choices are grey with a reason. Use `--plain` for numbered menus.
+## Install and set up
 
-## What can I download?
+1. Download the ZIP for your computer: Windows, Mac (Apple Silicon or Intel), or Linux. Choose a stable release unless you want to test a release candidate.
+2. Extract the whole ZIP. Keep the executable and its `_internal` folder together.
+3. Run `smash-hcm-databank-client.exe` on Windows. On Mac or Linux, open a terminal in the extracted folder and run `./smash-hcm-databank-client`.
+4. Choose **Setup > Setup / Change User Login** and enter your databank username and password. Choose the operating system credential vault to remember your login securely.
+5. Accept **Check for data updates now?** to retrieve the list of available files.
 
-| Published artifact | Selection / use |
+You only need to set up your login once when using saved credentials.
+
+## Download data
+
+1. Open **Download** and choose the type of data you need.
+2. Select the available cohorts, data types or files. Use **Space** to tick multiple items and **Enter** to continue.
+3. Review the selected files and total size.
+4. Confirm **Download these files to: ...** with **Yes**, or choose **Change location**. Your Downloads folder is suggested initially; the app remembers a confirmed custom location.
+
+Each download shows progress and is checked against its published size and checksum. ZIP files stay zipped; extract them after downloading. Use **Validate > Validate downloaded files** later to check that your files are still present and unchanged.
+
+| Download option | Contents |
 |---|---|
-| Cohort clinical data | Select variables, cohorts and published preprocessing formats; includes matching train/test CSVs and landmark files. |
-| Cohort event stream datasets | Select cohort(s) and published variables/representation; timing policy is supplied with the files. |
-| Cohort summaries | Cohort definitions, summary tables and general landmark ledgers. |
-| Cohort data bundles | Select cohorts, then ECG/MRI/Echo or another published type. Raw representations remain accessible through manifest browsing. |
-| OMOP PostgreSQL dump | Optional advanced download for people who will restore/query PostgreSQL separately. `.db` means a PostgreSQL dump here. SQLite is unsupported. |
-| SMASH-HCM ETL output | Advanced selection of ETL reports and outputs. |
-| Individual files/folders | Browse files and comments; select individual/multiple files or a narrower folder recursively. Bulk downloading at the databank, zips and curated roots is disabled. |
+| Cohort clinical data | Train/test CSVs, matching landmark files and available preprocessing formats. |
+| Cohort data bundles | ECG, MRI and Echo archives grouped by cohort. |
+| Cohort event stream datasets | Published event streams grouped by cohort. |
+| Cohort summaries | Cohort definitions, summary tables and general landmark tables. |
+| Harmonized OMOP PostgreSQL dump (advanced) | A database dump. |
+| SMASH-HCM ETL output (advanced) | Published processing outputs and reports. |
+| Download specific file(s) / folder | Browse files, select several ZIPs, or download a smaller folder and its contents. |
 
-[Manifest publishing fields and examples](docs/MANIFEST.md) describe category tags, preprocessing formats, landmark files and optional comments.
+Grey options explain what is missing, such as login details or files not yet published. The available choices come from the databank's file catalogue (`manifest.json`).
 
-Available datasets come from `manifest.json`; the client cannot generate a combination that has not been published. Published names might include shared three-site clinical (CORE), shared measurements, a small starter set, ECG measurements, ESC clinical inputs, or explicitly named historical windows. The exact concept IDs, units, feature order and baseline policy belong to the downloaded definition files, not a local recalculation by the client. ESC inputs are not themselves a calculated risk score.
+Whole-folder downloads are disabled at the databank root, `zips/`, and `curated/`. Open a smaller folder, such as `curated/FLORENCE/Clinical/`, to download its contents recursively.
 
-Archives are downloaded intact and are not automatically extracted. Example tabular bundles contain:
+## Python option
 
-```text
-FLORENCE/train.csv
-FLORENCE/train/variable_set.json
-FLORENCE/train/dataset_manifest.json
-FLORENCE/test.csv
-FLORENCE/test/variable_set.json
-FLORENCE/test/dataset_manifest.json
-```
-
-Train/test follow published cohort membership; the client does not split patients. Use matching release/feature definitions across cohorts. Standard baseline tables contain the specified raw day/feature values; optional carry-forward/history summaries are separate published products. Full-history event streams may include post-baseline records: consumers must enforce their prediction landmark boundaries. Curated signals/images can be linked to tables by the published patient/cohort/asset identifiers; a ZIP filename alone does not establish patient identity or prediction-time availability.
-
-## About the databank and the exporter
-
-The [SMASH-HCM databank](https://smash-hcm.ucd.ie/databank) contains harmonized HCM data from FLORENCE, RENNES and TAMPERE, plus separately distributed raw/processed ECG, MRI and Echo files. Access requires an approved Nextcloud account. **TODO: URL for the SMASH-HCM Databank paper.** Cite the precise data release and export definition used in any study.
-
-OMOP-to-tabular/event preparation, feature selection, PostgreSQL reports, indexing/landmark policies and publishing now live in **[digitaltwin_moe](https://github.com/SMASH-HCM/digitaltwin_moe/blob/codex/databank-publisher/docs/methods/databank_publishing.md)** under `smash_omop/`. They use a restored PostgreSQL database; no SQLite adapter or PostgreSQL driver is part of this client. Publishers generate approved bundles and merge their checksummed catalogue with curated files before uploading to Nextcloud.
-
-## Python and scripted use
-
-Python 3.9+ is supported in a local virtual environment. Install the release wheel with `ui,secure` extras, or from a checkout:
+Python 3.9+ users can install from a source checkout in an activated virtual environment:
 
 ```sh
-python -m venv .venv
-# Activate .venv for your OS, then:
 python -m pip install ".[ui,secure]"
-python -m smash_hcm_databank_client setup
-smash-hcm-databank-client menu
-smash-hcm-databank-client nextcloud check
-smash-hcm-databank-client validate --db ./SMASH_v1.4_rc5.db --sha256 <trusted-sha256>
+python -m smash_hcm_databank_client
 ```
 
-There is one command: `smash-hcm-databank-client`. The old analysis commands `report`, `export`, `cohorts` and `publish` are absent; use `python -m smash_omop` in digitaltwin_moe. Existing profile/vault identifiers are retained so this simplification does not lose saved logins or download locations.
+Python wheel downloads are also included in releases. Use `menu --plain` for a numbered menu.
 
-Passwords are hidden on entry. Native OS vault storage is preferred; session-only or explicitly chosen plaintext `.env` storage remains available. Logs/receipts/packages contain no credentials. Downloads show bytes, percentage, speed and ETA; successful outcomes are dark green, failures red and cancellations orange. Redirected output and `NO_COLOR=1` are plain text.
-
-[Setup](docs/SETUP.md) Â· [Nextcloud/manifest](docs/NEXTCLOUD.md) Â· [Data updates](docs/UPDATES.md) Â· [Client/exporter split](docs/ARCHITECTURE.md) Â· [Release builds](docs/GITHUB_RELEASE.md)
+[Full menu guide](docs/MENU.md) | [Data updates](docs/UPDATES.md) | [All documentation](docs/README.md)

@@ -1,25 +1,63 @@
-# Download menu
+# Using the client
 
-Run the portable application or `python -m smash_hcm_databank_client`. The supplied logo and client version appear above a versioned status table. Connectivity and configured login are checked **before** that table. Their successful checks print SUCCESS. The table separately shows server reachability, login, download location and cached manifest release/schema. There is no local database row.
+## First use
 
-1. **Setup**: change login, check connection, retrieve manifest, select download location, check for updates.
-2. **Download**: Cohort clinical data; Cohort data bundles (MRI / Echo / ECG); Cohort event stream datasets; Cohort summaries; Harmonized OMOP PostgreSQL dump (advanced); SMASH-HCM ETL output (advanced); Download specific file(s) / folder.
-3. **Validate**: downloaded sizes/hashes, local dump bytes, existing folder versus manifest, local manifest loading and local dump selection.
-4. **Data Access Request**: opens the approved Google form.
-5. **Exit**.
+Download and extract the application ZIP, then run the executable. Keep its `_internal` folder beside it. Python installations can run `python -m smash_hcm_databank_client`.
 
-Use Up/Down and Enter; Space ticks multiple cohort/data-type choices. Missing login, missing catalogue, or unpublished artifact categories disable the relevant action and state why. A database is not required for any ready-made dataset/report download. There is no Local OMOP/export menu.
+If you need an account, choose **Data Access Request** to open the access form. Once your account is approved:
 
-Review cohort scope, filenames and sizes before one **Download these files to: <location> [Yes / No / Change location]** confirmation. Yes starts the batch and is selected by default. Change lets you edit and reconfirm; No transfers nothing and does not persist a new path. Initial suggestions use the OS Downloads location, including redirected Windows Downloads; confirmed custom paths take priority on later launches. Locations are nonsecret profile settings.
+1. Open **Setup > Setup / Change User Login**.
+2. Enter your databank username and password (or app password).
+3. Choose the operating system credential vault to save the login securely. Session-only access is also available. Saving to `.env` is optional plaintext storage, not encryption.
+4. Accept the update check to retrieve the file catalogue.
 
-Clinical downloads include train/test CSVs and dataset-specific landmark/companion files with matching tags. Select a variable set, cohort(s) and any published preprocessing formats (for example baseline or history-730d). The client does not calculate history features or transform records. Cohort summaries contain the general cohort definitions, summary tables and landmark ledgers. ETL output is a separate advanced file selection. See [manifest categories and comments](MANIFEST.md) for publishing fields.
+The status table shows connectivity, verified login, download location and catalogue version. The app checks connectivity and saved login details before displaying it.
 
-Specific files/folders supports multi-file checkboxes (Space, then Enter), immediate contents and recursion. The databank root, `zips/` and `curated/` do not offer whole-folder downloads, and an entire-container checkbox selection is rejected there. Open a narrower folder such as `curated/FLORENCE/Clinical/` for recursive downloading. File sizes and optional file/folder comments are shown in aligned columns. All paths are limited to the loaded manifest. ZIPs remain intact and are not extracted automatically.
+## Main menu
 
-Startup asks **Check for data updates now?** after successful login. An unchanged catalogue with no needed repairs prints only **Checking Databank manifest ... SUCCESS**. Changed tracked files or missing/size-changed downloads remain offered for explicit selection. New catalogue products stay in Download. Keep/archive/replace requires an explicit old-version policy and final location confirmation. Failed checks retain the existing cache/files.
+- **Setup:** change login, check the connection, retrieve the catalogue, select a download location, or check for data updates.
+- **Download:** choose available data and files.
+- **Validate:** check downloaded files, compare an existing folder with the catalogue, or validate a local catalogue or database dump.
+- **Data Access Request:** open the account request form.
+- **Exit:** close the app.
 
-Progress reports bytes, percent, speed and ETA. Success is dark green, failure red, user cancellation orange. Ctrl+C is CANCELLED, not FAILED. `NO_COLOR=1`, redirected output and custom writers remain plain.
+Use Up/Down to move and Enter to select. Space ticks multiple items in checkbox lists. Ctrl+C cancels. `menu --plain` provides numbered choices; enter comma-separated numbers for multiple selections.
 
-Profiles retain the established `~/.smash/omop-exporter` location and OS-vault service for compatibility. Source checkouts with existing `.smash/state.json`/`.env` remain supported; `menu --state-dir ... --env-file ...` overrides them. Passwords are never saved in state JSON. Prefer the OS vault; plaintext `.env` is an explicit alternative, not encrypted storage.
+## Download options
 
-The optional `.db` is a PostgreSQL dump, not a queryable SQLite file. The client checks its signature and byte integrity. Schema/clinical validation and dataset generation belong to [digitaltwin_moe](https://github.com/SMASH-HCM/digitaltwin_moe/blob/codex/databank-publisher/docs/methods/databank_publishing.md).
+| Option | What to select |
+|---|---|
+| Cohort clinical data | Variable set, cohort(s) and published preprocessing formats, such as baseline or history-730d. Matching landmark files are included when tagged with the same selection. |
+| Cohort data bundles (MRI / Echo / ECG) | Cohort(s), then available data types. |
+| Cohort event stream datasets | Published variables, cohort(s) and any available preprocessing formats. |
+| Cohort summaries | Cohort definitions, summaries and general landmark tables. |
+| Harmonized OMOP PostgreSQL dump (advanced) | A published database release. |
+| SMASH-HCM ETL output (advanced) | Specific processing outputs and reports. |
+| Download specific file(s) / folder | Browse the catalogue and choose individual files, multiple ZIPs or a smaller folder. |
+
+Only published combinations are available. The app downloads files as supplied; selecting a format does not generate a new dataset or process the contents.
+
+The browser shows aligned filenames, sizes and optional comments. At the databank root, `zips/`, and `curated/`, whole-folder downloads are disabled. Open a narrower folder such as `curated/FLORENCE/Clinical/` for **Download files in this folder** or **Download this folder and all subfolders**. All paths must appear in the catalogue.
+
+Review the file list and total size, then answer **Download these files to: ...**:
+
+- **Yes:** start downloading.
+- **No:** cancel without transferring files.
+- **Change location:** choose another folder, then confirm.
+
+Your operating system Downloads folder is the initial suggestion. Confirmed custom locations are remembered. Progress shows bytes, percentage, speed and estimated time remaining. Successfully downloaded files are checked by size and SHA-256; failures are reported individually and verified cached files can be reused on retry. Archives are not extracted automatically.
+
+## Validate files
+
+Choose **Validate > Validate downloaded files** to check tracked files for missing or changed bytes. You can also compare an existing directory against the catalogue. A local PostgreSQL dump can be selected and checked by signature and checksum; this does not restore the dump or validate its database contents.
+
+## Troubleshooting
+
+- **Grey download option:** read the reason beside it. Configure a login and retrieve the catalogue; some data categories may not be published yet.
+- **Login failed / HTTP 401:** check your username and password or app password.
+- **HTTP 403:** your account may not have access to the selected data.
+- **HTTP 404:** the requested file or folder is missing or unavailable to your account. Refresh the catalogue and retry.
+- **Connection failed:** check your internet/VPN connection and server availability.
+- **Missing or changed download:** use Validate, then download the selected file again.
+
+See [Data updates](UPDATES.md) for updated-file choices and [Manifest guide](MANIFEST.md) for catalogue fields.

@@ -5,7 +5,7 @@ import sys
 
 def _windows_downloads():
     # FOLDERID_Downloads respects redirected/relocated Windows known folders.
-    # https://learn.microsoft.com/en-us/windows/win32/shell/knownfolderid
+    # Windows FOLDERID_Downloads, including redirected user Downloads folders.
     import ctypes
     from uuid import UUID
     shell = ctypes.WinDLL("shell32")

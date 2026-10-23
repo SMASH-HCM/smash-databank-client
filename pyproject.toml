@@ -4,16 +4,16 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "smash-hcm-databank-client"
-version = "0.14.0"
+version = "0.14.1"
 description = "Download and verify published SMASH-HCM databank datasets"
 readme = "README.md"
 requires-python = ">=3.9"
 dependencies = []
 
 [project.urls]
-Homepage = "https://github.com/SMASH-HCM/smash-hcm-databank-client"
-Repository = "https://github.com/SMASH-HCM/smash-hcm-databank-client"
-Issues = "https://github.com/SMASH-HCM/smash-hcm-databank-client/issues"
+Homepage = "https://github.com/SMASH-HCM/smash-databank-client"
+Repository = "https://github.com/SMASH-HCM/smash-databank-client"
+Issues = "https://github.com/SMASH-HCM/smash-databank-client/issues"
 
 [project.optional-dependencies]
 secure = ["keyring>=25,<26"]
